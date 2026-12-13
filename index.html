@@ -196,4 +196,18 @@ const morePreview=document.querySelector("#more-project-preview"),morePreviewPag
  if('IntersectionObserver' in window){new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;if(inView)tryPlay()},{threshold:0.01}).observe(video)}
  tryPlay();
 })();
+</script><audio id="ambientMusic" src="assets/hikari.mp3" autoplay loop preload="auto"></audio>
+<script>
+(() => {
+  const music = document.getElementById('ambientMusic');
+  music.volume = 0.35;
+  music.loop = false;
+  music.addEventListener('loadedmetadata', () => { if (music.duration > 88) music.currentTime = 88; }, { once: true });
+  music.addEventListener('ended', () => { music.currentTime = 88; music.play().catch(() => {}); });
+  const play = () => { if (music.paused) music.play().catch(() => {}); };
+  document.addEventListener('pointerdown', play, { capture: true, passive: true });
+  document.addEventListener('touchstart', play, { capture: true, passive: true });
+  document.addEventListener('click', play, { capture: true, passive: true });
+  play();
+})();
 </script></body></html>
